@@ -1,0 +1,69 @@
+{
+  "info": {
+    "name": "Avaliacao MongoDB DSM",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "http://localhost:3000/api/health" }
+    },
+    {
+      "name": "Criar produto",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Monitor 24\",\n  \"descricao\": \"Monitor Full HD\",\n  \"preco\": 899.90,\n  \"estoque\": 10,\n  \"ativo\": true,\n  \"categoriaId\": \"ID_DE_CATEGORIA\",\n  \"tags\": [\"monitor\", \"fullhd\"]\n}"
+        },
+        "url": "http://localhost:3000/api/products"
+      }
+    },
+    {
+      "name": "Listar com paginacao",
+      "request": { "method": "GET", "url": "http://localhost:3000/api/products?page=1&limit=5" }
+    },
+    {
+      "name": "Filtrar ativos",
+      "request": { "method": "GET", "url": "http://localhost:3000/api/products?ativo=true" }
+    },
+    {
+      "name": "Filtrar estoque",
+      "request": { "method": "GET", "url": "http://localhost:3000/api/products?estoqueMax=10" }
+    },
+    {
+      "name": "Filtrar faixa de preco",
+      "request": { "method": "GET", "url": "http://localhost:3000/api/products?precoMin=100&precoMax=500" }
+    },
+    {
+      "name": "Buscar por regex segura",
+      "request": { "method": "GET", "url": "http://localhost:3000/api/products?termo=usb" }
+    },
+    {
+      "name": "Filtros com OR",
+      "request": { "method": "GET", "url": "http://localhost:3000/api/products?ativo=true&precoMin=100&modo=ou" }
+    },
+    {
+      "name": "Somente com descricao",
+      "request": { "method": "GET", "url": "http://localhost:3000/api/products?somenteComDescricao=true" }
+    },
+    {
+      "name": "Atualizar produto",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"preco\": 950,\n  \"estoqueDelta\": -2,\n  \"descricao\": \"Monitor atualizado\"\n}" },
+        "url": "http://localhost:3000/api/products/ID_DO_PRODUTO"
+      }
+    },
+    {
+      "name": "Desativar produto",
+      "request": { "method": "DELETE", "url": "http://localhost:3000/api/products/ID_DO_PRODUTO" }
+    },
+    {
+      "name": "Relatorio por categoria",
+      "request": { "method": "GET", "url": "http://localhost:3000/api/reports/stock-by-category" }
+    }
+  ]
+}
